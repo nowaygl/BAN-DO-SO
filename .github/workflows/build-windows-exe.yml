@@ -1,0 +1,58 @@
+name: Build Windows EXE (YeuDoSaBanSoPro - Tauri v2)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Tai ma nguon tu GitHub
+        uses: actions/checkout@v4
+
+      - name: Cai dat Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Cai dat Rust Stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cai dat Tauri CLI
+        run: npm install
+
+      - name: Dong bo Icon Windows tu Logo
+        run: npx tauri icon assets/logo.png
+
+      - name: Bien dich file .EXE Cai dat & Portable
+        run: npx tauri build --bundles nsis
+
+      - name: Gom file .EXE thanh pham
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist-exe | Out-Null
+          $portable = Get-ChildItem "src-tauri/target/release/*.exe" | Where-Object { $_.Name -notlike "*build*" } | Select-Object -First 1
+          if ($portable) {
+            Copy-Item $portable.FullName "dist-exe/YeuDoSaBanSoPro_Portable.exe"
+          }
+          $setup = Get-ChildItem "src-tauri/target/release/bundle/nsis/*-setup.exe" | Select-Object -First 1
+          if ($setup) {
+            Copy-Item $setup.FullName "dist-exe/YeuDoSaBanSoPro_Setup_v7.9.0.exe"
+          }
+          Get-ChildItem dist-exe
+
+      - name: Xuat file .EXE len GitHub Releases
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v7.9.0
+          name: YeuDoSaBanSoPro v7.9.0
+          body: "Ban dong goi tu dong Windows (.EXE Cai dat & Portable)"
+          files: dist-exe/*.exe
+          overwrite_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
