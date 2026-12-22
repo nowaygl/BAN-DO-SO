@@ -224,6 +224,53 @@
   .fmt-btn svg { width: 13px; height: 13px; display: block; }
   .inl-fmt-row { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
 
+  /* WORD SEARCHABLE ALL-SYSTEM-FONTS PICKER */
+  .word-font-btn {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 4px;
+    background: #0d130f; border: 1px solid var(--border); border-radius: 5px;
+    padding: 0 6px; height: 25px; font-size: 12px; color: var(--text);
+    cursor: pointer; min-width: 0; text-align: left;
+  }
+  .word-font-btn:hover, .word-font-btn.open { border-color: var(--accent); background: #141f17; }
+  .word-font-btn .wf-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .word-font-btn .wf-caret { color: var(--accent); font-size: 10px; flex-shrink: 0; }
+  .word-font-menu {
+    position: fixed; display: none; z-index: 135;
+    background: #101812; border: 1.5px solid var(--accent); border-radius: 8px;
+    width: 282px; max-height: 365px; flex-direction: column; overflow: hidden;
+    box-shadow: 0 16px 36px rgba(0,0,0,.85);
+  }
+  .word-font-menu.show { display: flex; }
+  .wf-head {
+    padding: 6px; background: #152119; border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 5px; flex-shrink: 0;
+  }
+  .wf-head input[type="text"] { width: 100%; padding: 5px 7px; font-size: 12px; }
+  .wf-actions { display: flex; align-items: center; gap: 4px; justify-content: space-between; }
+  .wf-actions button { padding: 3px 6px; font-size: 10.5px; }
+  .wf-badge {
+    font-size: 10px; color: #86efac; font-family: var(--mono);
+    background: #0c140e; border: 1px solid var(--border); border-radius: 9px; padding: 1px 6px; white-space: nowrap;
+  }
+  .wf-list { flex: 1; overflow-y: auto; padding: 4px; display: flex; flex-direction: column; gap: 1px; }
+  .wf-list::-webkit-scrollbar { width: 8px; }
+  .wf-list::-webkit-scrollbar-track { background: #0e1510; }
+  .wf-list::-webkit-scrollbar-thumb { background: #3b5742; border-radius: 4px; }
+  .wf-sec {
+    font-size: 9.5px; font-weight: 700; color: var(--accent); letter-spacing: .4px;
+    padding: 5px 6px 2px; text-transform: uppercase; user-select: none;
+  }
+  .wf-item {
+    padding: 5px 8px; border-radius: 5px; cursor: pointer; font-size: 13.5px; line-height: 1.25;
+    color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .wf-item:hover { background: var(--bg-hover); color: #fef08a; }
+  .wf-item.active { background: #365025; color: #fef08a; font-weight: 700; }
+  .wf-item-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+  .wf-item-tag { font-size: 9.5px; color: #93c5fd; font-family: var(--font); flex-shrink: 0; opacity: .85; }
+  .wf-empty { padding: 12px 8px; text-align: center; color: var(--text-muted); font-size: 11.5px; }
+
   .statusbar {
     height: 27px; background: #121813; border-top: 1px solid var(--border);
     padding: 0 9px; display: flex; align-items: center; justify-content: space-between;
@@ -551,7 +598,9 @@
       </div>
       <!-- WORD-STYLE TEXT FORMATTING BAR -->
       <div class="text-format-bar" id="textFormatBar">
-        <select id="tbFontFamily" class="tf-font-sel" title="Chọn Font chữ (kiểu Word)"></select>
+        <button type="button" id="tbFontFamily" class="word-font-btn tf-font-sel" data-font-menu-for="tb" title="Chọn bất kỳ Font nào trên máy tính (tìm kiếm kiểu Word)">
+          <span class="wf-name">Times New Roman</span><span class="wf-caret">▾</span>
+        </button>
         <div class="word-size-combo" title="Cỡ chữ kiểu Word (nhập số 6–200 hoặc bấm ▾ chọn nhanh)">
           <input type="number" id="tbFontSize" min="6" max="200" value="16">
           <button type="button" class="word-size-drop" data-size-menu-for="tbFontSize" title="Danh sách cỡ chữ chuẩn Word">▾</button>
@@ -615,7 +664,9 @@
           </div>
           <div class="field-row">
             <label>Font:</label>
-            <select id="pFontFamily" style="flex:1;" title="Chọn Font chữ kiểu Word"></select>
+            <button type="button" id="pFontFamily" class="word-font-btn" style="flex:1;" data-font-menu-for="prop" title="Chọn bất kỳ Font nào đã cài trên máy">
+              <span class="wf-name">Segoe UI</span><span class="wf-caret">▾</span>
+            </button>
           </div>
           <div class="field-row">
             <label>Cỡ chữ:</label>
@@ -915,7 +966,9 @@
     <span style="color:var(--text-muted);font-weight:400;font-size:10px;">Enter: Lưu • Shift+Enter: Xuống dòng</span>
   </div>
   <div class="inl-fmt-row">
-    <select id="inlFontFamily" style="flex:1;min-width:0;padding:2px 4px;height:25px;font-size:11.5px;" title="Chọn Font chữ"></select>
+    <button type="button" id="inlFontFamily" class="word-font-btn" style="flex:1;min-width:0;font-size:11.5px;" data-font-menu-for="inl" title="Chọn Font chữ trên máy">
+      <span class="wf-name">Times New Roman</span><span class="wf-caret">▾</span>
+    </button>
     <div class="word-size-combo" title="Cỡ chữ (6–200)">
       <input type="number" id="inlFontSize" min="6" max="200" value="16" style="width:38px;">
       <button type="button" class="word-size-drop" data-size-menu-for="inlFontSize" title="Chọn cỡ chữ Word">▾</button>
@@ -935,6 +988,20 @@
 
 <!-- WORD FONT SIZE DROPDOWN MENU -->
 <div class="word-size-menu" id="wordSizeMenu"></div>
+
+<!-- WORD SEARCHABLE ALL-SYSTEM-FONTS DROPDOWN MENU -->
+<div class="word-font-menu" id="wordFontMenu">
+  <div class="wf-head">
+    <input type="text" id="wfSearchInput" placeholder="🔍 Tìm hoặc gõ tên font (vd: UTM, Arial, .VnTime)...">
+    <div class="wf-actions">
+      <button type="button" class="sm" id="wfScanBtn" title="Quét toàn bộ font đã cài trong Windows">🔄 Quét font máy</button>
+      <button type="button" class="sm accent" id="wfImportBtn" title="Nạp trực tiếp file font .ttf / .otf / .woff2">+ .ttf/.otf</button>
+      <span class="wf-badge" id="wfCountBadge">15 font</span>
+    </div>
+  </div>
+  <div class="wf-list" id="wfList"></div>
+</div>
+<input type="file" id="inpCustomFonts" accept=".ttf,.otf,.woff,.woff2" multiple style="display:none">
 
 
 <!-- SATELLITE HD + REAL DEM 3D MODAL (v7.9 PRO) -->
@@ -1312,6 +1379,9 @@
       textAlign: 'center',
       textHalo: true
     },
+    systemFonts: [],
+    customFonts: [],
+    systemFontsLoaded: false,
     selectedSymId: null,
     searchQuery: '',
     globalColor: '#d61f26',
@@ -1342,7 +1412,7 @@
   const bgCanvas = $('bgCanvas'), bgCtx = bgCanvas.getContext('2d');
   const svgEl = $('overlaySvg'), quickObjBar = $('quickObjBar');
   const inlineEditor = $('inlineEditor'), rotTooltip = $('rotTooltip');
-  const textFormatBar = $('textFormatBar'), wordSizeMenu = $('wordSizeMenu');
+  const textFormatBar = $('textFormatBar'), wordSizeMenu = $('wordSizeMenu'), wordFontMenu = $('wordFontMenu');
 
   let toastTimer = null;
   function showToast(msg, actionText, actionFn) {
@@ -2467,29 +2537,252 @@
     return { fontFamily, fontSize, fontBold, fontItalic, fontUnderline, textAlign, textHalo, rot };
   }
 
-  function populateFontSelect(selEl) {
-    if (!selEl) return;
-    selEl.innerHTML = '';
-    WORD_FONTS.forEach(f => {
-      const opt = document.createElement('option');
-      opt.value = f.value;
-      opt.textContent = f.label;
-      opt.style.fontFamily = f.value;
-      selEl.appendChild(opt);
+  function formatFontFamilyCSS(nameOrCss) {
+    const raw = String(nameOrCss || '').trim();
+    if (!raw) return '"Segoe UI", Arial, sans-serif';
+    if (raw.includes(',')) return raw;
+    const known = WORD_FONTS.find(f => f.label.toLowerCase() === raw.toLowerCase());
+    if (known) return known.value;
+    const safe = raw.replace(/["\\]/g, '').trim();
+    if (!safe) return '"Segoe UI", Arial, sans-serif';
+    return `"${safe}", "Segoe UI", Arial, sans-serif`;
+  }
+
+  function extractPrimaryFontName(fontCss) {
+    const raw = String(fontCss || '').trim();
+    if (!raw) return 'Segoe UI';
+    const first = raw.split(',')[0].trim();
+    return first.replace(/^["']|["']$/g, '') || 'Segoe UI';
+  }
+
+  function setSelectFontValue(btnEl, fontVal) {
+    if (!btnEl) return;
+    const cssVal = formatFontFamilyCSS(fontVal);
+    const displayName = extractPrimaryFontName(cssVal);
+    btnEl.dataset.fontValue = cssVal;
+    const nameSpan = btnEl.querySelector('.wf-name');
+    if (nameSpan) {
+      nameSpan.textContent = displayName;
+      nameSpan.style.fontFamily = cssVal;
+    } else {
+      btnEl.textContent = displayName;
+      btnEl.style.fontFamily = cssVal;
+    }
+    btnEl.title = `Font hiện tại: ${displayName} (Bấm để chọn mọi font trên máy)`;
+  }
+
+  // Pure JS OpenType/TrueType name-table parser for imported .ttf/.otf/.ttc files
+  function parseFontNameFromArrayBuffer(buf) {
+    try {
+      const dv = new DataView(buf);
+      if (buf.byteLength < 12) return null;
+      const readTag = off => String.fromCharCode(dv.getUint8(off), dv.getUint8(off + 1), dv.getUint8(off + 2), dv.getUint8(off + 3));
+      const parseSfntAt = sfntOff => {
+        if (sfntOff + 12 > buf.byteLength) return null;
+        const numTables = Math.min(128, dv.getUint16(sfntOff + 4, false));
+        for (let i = 0; i < numTables; i++) {
+          const rec = sfntOff + 12 + i * 16;
+          if (rec + 16 > buf.byteLength) break;
+          if (readTag(rec) === 'name') {
+            const nameOff = dv.getUint32(rec + 8, false);
+            const nameLen = Math.min(262144, dv.getUint32(rec + 12, false));
+            if (nameOff + 6 > buf.byteLength) return null;
+            const count = dv.getUint16(nameOff + 2, false);
+            const strOff = dv.getUint16(nameOff + 4, false);
+            const maxR = Math.min(count, Math.floor((Math.min(nameLen, buf.byteLength - nameOff) - 6) / 12));
+            let bestP = 0, bestName = null;
+            for (let k = 0; k < maxR; k++) {
+              const r = nameOff + 6 + k * 12;
+              const pid = dv.getUint16(r, false);
+              const eid = dv.getUint16(r + 2, false);
+              const lid = dv.getUint16(r + 4, false);
+              const nid = dv.getUint16(r + 6, false);
+              const len = dv.getUint16(r + 8, false);
+              const off = dv.getUint16(r + 10, false);
+              if ((nid !== 1 && nid !== 16) || !len) continue;
+              const s = nameOff + strOff + off;
+              const e = s + len;
+              if (s < 0 || e > buf.byteLength) continue;
+              let p = 0, dec = '';
+              if (pid === 3 || pid === 0) {
+                const cs = [];
+                for (let j = s; j + 1 < e; j += 2) cs.push(dv.getUint16(j, false));
+                dec = String.fromCharCode(...cs);
+                if (nid === 16 && pid === 3 && lid === 0x0409) p = 100;
+                else if (nid === 16 && pid === 3) p = 90;
+                else if (nid === 16) p = 85;
+                else if (nid === 1 && pid === 3 && lid === 0x0409) p = 80;
+                else if (nid === 1 && pid === 3) p = 70;
+                else p = 65;
+              } else if (pid === 1 && eid === 0) {
+                const bytes = new Uint8Array(buf, s, len);
+                dec = Array.from(bytes, b => String.fromCharCode(b)).join('');
+                p = nid === 16 ? 50 : 40;
+              }
+              dec = dec.replace(/\0/g, '').trim();
+              if (!dec || dec.startsWith('@')) continue;
+              if (p > bestP) { bestP = p; bestName = dec; }
+            }
+            return bestName;
+          }
+        }
+        return null;
+      };
+      if (readTag(0) === 'ttcf' && buf.byteLength >= 16) {
+        return parseSfntAt(dv.getUint32(12, false));
+      }
+      return parseSfntAt(0);
+    } catch (_) { return null; }
+  }
+
+  // IndexedDB persistence for user-imported .ttf/.otf/.woff/.woff2 fonts
+  function openCustomFontsDB() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) { reject(new Error('No IDB')); return; }
+      const req = indexedDB.open('YeuDoCustomFontsDB', 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('fonts')) db.createObjectStore('fonts', { keyPath: 'name' });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
     });
   }
 
-  function setSelectFontValue(selEl, fontVal) {
-    if (!selEl) return;
-    const target = fontVal || '"Segoe UI", Arial, sans-serif';
-    const exists = Array.from(selEl.options).some(o => o.value === target);
-    if (exists) {
-      selEl.value = target;
-    } else {
-      const matched = WORD_FONTS.find(f => target.toLowerCase().includes(f.label.toLowerCase()));
-      selEl.value = matched ? matched.value : WORD_FONTS[0].value;
+  async function saveCustomFontToDB(name, arrayBuffer) {
+    try {
+      const db = await openCustomFontsDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction('fonts', 'readwrite');
+        tx.objectStore('fonts').put({ name, data: arrayBuffer });
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (_) {}
+  }
+
+  async function registerCustomFontFace(name, arrayBuffer) {
+    const face = new FontFace(name, arrayBuffer);
+    const loaded = await face.load();
+    document.fonts.add(loaded);
+    if (!state.customFonts.some(x => x.toLowerCase() === name.toLowerCase())) {
+      state.customFonts.push(name);
+      state.customFonts.sort((a, b) => a.localeCompare(b, 'vi', { sensitivity: 'base' }));
     }
-    selEl.style.fontFamily = selEl.value;
+  }
+
+  async function loadCustomFontsDB() {
+    try {
+      const db = await openCustomFontsDB();
+      const rows = await new Promise((resolve, reject) => {
+        const tx = db.transaction('fonts', 'readonly');
+        const req = tx.objectStore('fonts').getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+      for (const r of rows) {
+        if (r && r.name && r.data) {
+          try { await registerCustomFontFace(r.name, r.data); } catch (_) {}
+        }
+      }
+      if (rows.length) {
+        updateWordFontCountBadge();
+        renderAllObjects();
+      }
+    } catch (_) {}
+  }
+
+  async function importCustomFontFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    let added = 0, firstLoadedName = null;
+    for (const f of files) {
+      try {
+        const buf = await f.arrayBuffer();
+        const parsed = parseFontNameFromArrayBuffer(buf);
+        const fallback = f.name.replace(/\.(ttf|otf|woff2?|ttc)$/i, '').replace(/[_-]+/g, ' ').trim();
+        const famName = (parsed || fallback || 'CustomFont').replace(/["\\]/g, '').trim();
+        await registerCustomFontFace(famName, buf.slice(0));
+        await saveCustomFontToDB(famName, buf);
+        if (!firstLoadedName) firstLoadedName = famName;
+        added++;
+      } catch (_) {}
+    }
+    updateWordFontCountBadge();
+    if (added > 0) {
+      showToast(`Đã nạp ${added} font ngoài (${firstLoadedName}${added > 1 ? '...' : ''})!`);
+      if (firstLoadedName && activeWordFontTarget) {
+        selectWordFont(firstLoadedName);
+      } else if (wordFontMenu && wordFontMenu.classList.contains('show')) {
+        renderWordFontList($('wfSearchInput').value);
+      }
+    } else {
+      showToast('Không đọc được file font đã chọn (.ttf / .otf / .woff2).');
+    }
+  }
+
+  async function loadSystemFonts(silent = false) {
+    let found = [];
+    // 1. Tauri v2 native Windows font scanner (reads C:\Windows\Fonts + User Fonts silently)
+    const tauriInvoke = (window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke)
+      || (window.__TAURI_INTERNALS__ && window.__TAURI_INTERNALS__.invoke);
+    if (typeof tauriInvoke === 'function') {
+      try {
+        const res = await tauriInvoke('list_system_fonts');
+        if (Array.isArray(res) && res.length) found = res;
+      } catch (_) {}
+    }
+    // 2. Chromium / Edge Local Font Access API fallback when opened in a browser
+    if (!found.length && typeof window.queryLocalFonts === 'function') {
+      let canQuery = !silent;
+      if (silent && navigator.permissions && navigator.permissions.query) {
+        try {
+          const perm = await navigator.permissions.query({ name: 'local-fonts' });
+          canQuery = perm.state === 'granted';
+        } catch (_) { canQuery = false; }
+      }
+      if (canQuery) {
+        try {
+          const list = await window.queryLocalFonts();
+          const set = new Set();
+          for (const fd of list) {
+            const fam = String(fd.family || '').trim();
+            if (fam && !fam.startsWith('@')) set.add(fam);
+          }
+          found = Array.from(set);
+        } catch (_) {}
+      }
+    }
+
+    if (found.length) {
+      const uniq = new Map();
+      found.forEach(name => {
+        const clean = String(name || '').replace(/["\\]/g, '').trim();
+        if (clean && !uniq.has(clean.toLowerCase())) uniq.set(clean.toLowerCase(), clean);
+      });
+      state.systemFonts = Array.from(uniq.values()).sort((a, b) => a.localeCompare(b, 'vi', { sensitivity: 'base' }));
+      state.systemFontsLoaded = true;
+      updateWordFontCountBadge();
+      if (wordFontMenu && wordFontMenu.classList.contains('show')) {
+        renderWordFontList($('wfSearchInput').value);
+      }
+      if (!silent) showToast(`Đã tải ${state.systemFonts.length} font chữ cài trên máy tính!`);
+    } else if (!silent) {
+      showToast('Trình duyệt chặn quét tự động. Bạn vẫn có thể gõ tên font bất kỳ hoặc bấm "+ .ttf/.otf" để nạp font!');
+    }
+  }
+
+  function getTotalUniqueFontCount() {
+    const s = new Set();
+    WORD_FONTS.forEach(f => s.add(f.label.toLowerCase()));
+    state.customFonts.forEach(f => s.add(f.toLowerCase()));
+    state.systemFonts.forEach(f => s.add(f.toLowerCase()));
+    return s.size;
+  }
+
+  function updateWordFontCountBadge() {
+    const b = $('wfCountBadge');
+    if (b) b.textContent = `${getTotalUniqueFontCount()} font`;
   }
 
   function measureCanvasTextWidth(str, st, fsOverride, weightOverride) {
@@ -3034,10 +3327,9 @@
     obj.labelTop = $('inlTop').value;
     obj.labelBot = $('inlBot').value;
     obj.showLabel = true;
-    obj.fontFamily = $('inlFontFamily').value;
+    obj.fontFamily = $('inlFontFamily').dataset.fontValue || getTextStyle(obj).fontFamily;
     obj.fontSize = clampFontSize($('inlFontSize').value, 14);
     obj.color = $('inlColor').value || obj.color || '#d61f26';
-    $('inlFontFamily').style.fontFamily = obj.fontFamily;
     if (obj.type === 'text') {
       state.textDefaults.fontFamily = obj.fontFamily;
       state.textDefaults.fontSize = obj.fontSize;
@@ -3070,6 +3362,7 @@
 
   function closeInlineEditor(save) {
     closeWordSizeMenu();
+    closeWordFontMenu();
     if (inlineEditingId) {
       const obj = state.objects.find(o => o.id === inlineEditingId);
       if (save) {
@@ -3106,8 +3399,173 @@
     inlineEditor.classList.remove('show');
   }
 
-  // ==================== WORD-STYLE TEXT TOOLBAR & SIZE MENU ====================
+  // ==================== WORD-STYLE TEXT TOOLBAR, FONT PICKER & SIZE MENU ====================
   let activeWordSizeTargetId = null;
+  let activeWordFontTarget = null; // 'tb' | 'prop' | 'inl'
+  let activeWordFontBtn = null;
+
+  function closeWordFontMenu() {
+    if (activeWordFontBtn) activeWordFontBtn.classList.remove('open');
+    activeWordFontTarget = null;
+    activeWordFontBtn = null;
+    if (wordFontMenu) wordFontMenu.classList.remove('show');
+  }
+
+  function getActiveFontNameForTarget(targetKey) {
+    if (targetKey === 'inl') return extractPrimaryFontName($('inlFontFamily').dataset.fontValue);
+    if (targetKey === 'prop') return extractPrimaryFontName($('pFontFamily').dataset.fontValue);
+    return extractPrimaryFontName($('tbFontFamily').dataset.fontValue);
+  }
+
+  function selectWordFont(fontName) {
+    const cssVal = formatFontFamilyCSS(fontName);
+    const target = activeWordFontTarget;
+    closeWordFontMenu();
+    if (target === 'inl') {
+      setSelectFontValue($('inlFontFamily'), cssVal);
+      applyInlineLive();
+    } else if (target === 'prop') {
+      applyTextStyleChange({ fontFamily: cssVal }, { targetAllSelected: true, recordUndo: true });
+    } else {
+      applyTextStyleChange({ fontFamily: cssVal }, { targetAllSelected: false, recordUndo: true });
+    }
+  }
+
+  function renderWordFontList(queryStr) {
+    const listEl = $('wfList');
+    if (!listEl) return;
+    const q = String(queryStr || '').trim();
+    const qLow = q.toLowerCase();
+    const curNameLow = getActiveFontNameForTarget(activeWordFontTarget).toLowerCase();
+    listEl.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    let activeItemEl = null;
+
+    const addSection = title => {
+      const h = document.createElement('div');
+      h.className = 'wf-sec';
+      h.textContent = title;
+      frag.appendChild(h);
+    };
+
+    const addItem = (label, tagText) => {
+      const div = document.createElement('div');
+      const isAct = label.toLowerCase() === curNameLow;
+      div.className = 'wf-item' + (isAct ? ' active' : '');
+      const lbl = document.createElement('span');
+      lbl.className = 'wf-item-lbl';
+      lbl.textContent = label;
+      lbl.style.fontFamily = formatFontFamilyCSS(label);
+      div.appendChild(lbl);
+      if (tagText) {
+        const tg = document.createElement('span');
+        tg.className = 'wf-item-tag';
+        tg.textContent = tagText;
+        div.appendChild(tg);
+      }
+      div.onpointerdown = e => {
+        e.preventDefault();
+        e.stopPropagation();
+        selectWordFont(label);
+      };
+      frag.appendChild(div);
+      if (isAct && !activeItemEl) activeItemEl = div;
+    };
+
+    const allMap = new Map();
+    WORD_FONTS.forEach(f => allMap.set(f.label.toLowerCase(), f.label));
+    state.customFonts.forEach(f => allMap.set(f.toLowerCase(), f));
+    state.systemFonts.forEach(f => { if (!allMap.has(f.toLowerCase())) allMap.set(f.toLowerCase(), f); });
+
+    if (!q) {
+      if (state.customFonts.length) {
+        addSection(`📁 Font đã nạp (${state.customFonts.length})`);
+        state.customFonts.forEach(name => addItem(name, 'File'));
+      }
+      addSection('⭐ Font phổ biến (Word)');
+      WORD_FONTS.forEach(f => addItem(f.label));
+
+      if (state.systemFonts.length) {
+        addSection(`💻 Tất cả font trên máy (${state.systemFonts.length})`);
+        const cap = Math.min(state.systemFonts.length, 450);
+        for (let i = 0; i < cap; i++) addItem(state.systemFonts[i]);
+        if (state.systemFonts.length > cap) {
+          const note = document.createElement('div');
+          note.className = 'wf-empty';
+          note.textContent = `Đang hiện ${cap}/${state.systemFonts.length} font — gõ vào ô tìm kiếm phía trên để lọc nhanh...`;
+          frag.appendChild(note);
+        }
+      } else {
+        const note = document.createElement('div');
+        note.className = 'wf-empty';
+        note.textContent = 'Bấm "🔄 Quét font máy" để liệt kê toàn bộ font đã cài trên Windows, hoặc gõ trực tiếp tên font vào ô tìm kiếm.';
+        frag.appendChild(note);
+      }
+    } else {
+      const matched = [];
+      for (const name of allMap.values()) {
+        if (name.toLowerCase().includes(qLow)) matched.push(name);
+      }
+      matched.sort((a, b) => {
+        const as = a.toLowerCase().startsWith(qLow) ? 0 : 1;
+        const bs = b.toLowerCase().startsWith(qLow) ? 0 : 1;
+        if (as !== bs) return as - bs;
+        return a.localeCompare(b, 'vi', { sensitivity: 'base' });
+      });
+      const cap = Math.min(matched.length, 300);
+      if (cap > 0) {
+        addSection(`Kết quả tìm kiếm (${matched.length})`);
+        for (let i = 0; i < cap; i++) addItem(matched[i]);
+      }
+      if (!allMap.has(qLow)) {
+        addSection('Dùng tên font nhập tay');
+        const customRow = document.createElement('div');
+        customRow.className = 'wf-item';
+        customRow.innerHTML = `<span class="wf-item-lbl">✨ Dùng font "${q.replace(/[<>&"]/g, '')}"</span><span class="wf-item-tag">Enter</span>`;
+        customRow.onpointerdown = e => {
+          e.preventDefault();
+          e.stopPropagation();
+          selectWordFont(q);
+        };
+        frag.appendChild(customRow);
+      }
+    }
+
+    listEl.appendChild(frag);
+    updateWordFontCountBadge();
+    if (activeItemEl && !q) activeItemEl.scrollIntoView({ block: 'nearest' });
+  }
+
+  function openWordFontMenu(targetKey, anchorBtn) {
+    if (!wordFontMenu) return;
+    if (wordFontMenu.classList.contains('show') && activeWordFontTarget === targetKey) {
+      closeWordFontMenu();
+      return;
+    }
+    closeWordSizeMenu();
+    if (activeWordFontBtn) activeWordFontBtn.classList.remove('open');
+    activeWordFontTarget = targetKey;
+    activeWordFontBtn = anchorBtn;
+    if (anchorBtn) anchorBtn.classList.add('open');
+
+    const inp = $('wfSearchInput');
+    inp.value = '';
+    wordFontMenu.classList.add('show');
+    renderWordFontList('');
+
+    const r = anchorBtn.getBoundingClientRect();
+    const mw = 282;
+    const left = Math.max(6, Math.min(window.innerWidth - mw - 6, r.left));
+    const spaceBelow = window.innerHeight - r.bottom - 10;
+    const spaceAbove = r.top - 10;
+    const placeBelow = spaceBelow >= 230 || spaceBelow >= spaceAbove;
+    const availH = Math.max(180, Math.min(365, placeBelow ? spaceBelow : spaceAbove));
+    wordFontMenu.style.maxHeight = Math.round(availH) + 'px';
+    const top = placeBelow ? (r.bottom + 4) : Math.max(6, r.top - availH - 4);
+    wordFontMenu.style.left = Math.round(left) + 'px';
+    wordFontMenu.style.top = Math.round(top) + 'px';
+    setTimeout(() => inp.focus(), 10);
+  }
 
   function closeWordSizeMenu() {
     activeWordSizeTargetId = null;
@@ -5675,7 +6133,6 @@
     $('inlSave').onclick = () => closeInlineEditor(true);
     $('inlCancel').onclick = () => closeInlineEditor(false);
     $('inlTop').oninput = $('inlBot').oninput = applyInlineLive;
-    $('inlFontFamily').onchange = applyInlineLive;
     $('inlFontSize').oninput = applyInlineLive;
     $('inlFontSize').onkeydown = e => {
       if (e.key === 'Enter') { e.preventDefault(); closeInlineEditor(true); }
@@ -5715,14 +6172,47 @@
       if (e.key === 'Escape') { e.preventDefault(); closeInlineEditor(false); }
     };
 
-    // Word-style Font selectors & Size Dropdown Menu
-    populateFontSelect($('tbFontFamily'));
-    populateFontSelect($('pFontFamily'));
-    populateFontSelect($('inlFontFamily'));
+    // Word-style Searchable All-System-Fonts Picker & Size Dropdown Menu
+    setSelectFontValue($('tbFontFamily'), state.textDefaults.fontFamily);
+    setSelectFontValue($('pFontFamily'), '"Segoe UI", Arial, sans-serif');
+    setSelectFontValue($('inlFontFamily'), state.textDefaults.fontFamily);
+    document.querySelectorAll('[data-font-menu-for]').forEach(btn => {
+      btn.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        openWordFontMenu(btn.getAttribute('data-font-menu-for'), btn);
+      });
+    });
+    $('wfSearchInput').oninput = e => renderWordFontList(e.target.value);
+    $('wfSearchInput').onkeydown = e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = e.target.value.trim();
+        const firstItem = $('wfList').querySelector('.wf-item .wf-item-lbl');
+        if (q) {
+          // Prefer exact/first filtered match, else use typed font name directly
+          const allNames = [...WORD_FONTS.map(f => f.label), ...state.customFonts, ...state.systemFonts];
+          const exact = allNames.find(n => n.toLowerCase() === q.toLowerCase());
+          if (exact) selectWordFont(exact);
+          else if (firstItem && !firstItem.textContent.startsWith('✨ Dùng font')) selectWordFont(firstItem.textContent);
+          else selectWordFont(q);
+        } else if (firstItem) {
+          selectWordFont(firstItem.textContent);
+        }
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeWordFontMenu();
+      }
+    };
+    $('wfScanBtn').onclick = () => loadSystemFonts(false);
+    $('wfImportBtn').onclick = () => $('inpCustomFonts').click();
+    $('inpCustomFonts').onchange = e => { importCustomFontFiles(e.target.files); e.target.value = ''; };
+
     document.querySelectorAll('.word-size-drop[data-size-menu-for]').forEach(btn => {
       btn.addEventListener('pointerdown', e => {
         e.preventDefault();
         e.stopPropagation();
+        closeWordFontMenu();
         openWordSizeMenu(btn.getAttribute('data-size-menu-for'), btn);
       });
     });
@@ -5730,11 +6220,13 @@
       if (wordSizeMenu.classList.contains('show') && !e.target.closest('#wordSizeMenu') && !e.target.closest('.word-size-drop')) {
         closeWordSizeMenu();
       }
+      if (wordFontMenu.classList.contains('show') && !e.target.closest('#wordFontMenu') && !e.target.closest('[data-font-menu-for]')) {
+        closeWordFontMenu();
+      }
     });
 
     // Floating Word Text Format Bar bindings
     let tbSizeUndoDone = false;
-    $('tbFontFamily').onchange = e => applyTextStyleChange({ fontFamily: e.target.value }, { targetAllSelected: false, recordUndo: true });
     $('tbFontSize').onfocus = () => { tbSizeUndoDone = false; };
     $('tbFontSize').oninput = e => {
       const v = Number(e.target.value);
@@ -5792,7 +6284,6 @@
     // Right panel bindings
     bind('pShowLabel', (s, el) => { s.showLabel = el.checked; });
     $('pTextHalo').onchange = e => applyTextStyleChange({ textHalo: e.target.checked }, { targetAllSelected: true, recordUndo: true });
-    $('pFontFamily').onchange = e => applyTextStyleChange({ fontFamily: e.target.value }, { targetAllSelected: true, recordUndo: true });
     let pSizeUndoDone = false;
     $('pFontSize').onfocus = () => { pSizeUndoDone = false; };
     $('pFontSize').oninput = e => {
@@ -7078,6 +7569,8 @@
   buildDefaultDEM();
   renderLibraryTree();
   loadLibraryDB();
+  loadCustomFontsDB();
+  loadSystemFonts(true);
 })();
 </script>
 </body>
