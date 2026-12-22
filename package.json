@@ -1,0 +1,15 @@
+{
+  "name": "yeudosabansopro",
+  "version": "7.9.0",
+  "private": true,
+  "description": "Phan mem Ve Yeu Do & Sa Ban So Tac Chien 2D/3D",
+  "author": "BÙI CÔNG BÌNH - Đại đội 3 - Tiểu đoàn 1 - Lữ đoàn 75",
+  "scripts": {
+    "tauri": "tauri",
+    "icon": "tauri icon assets/logo.png",
+    "build": "tauri build --bundles nsis"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0"
+  }
+}
