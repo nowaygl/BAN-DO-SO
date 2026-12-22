@@ -7,7 +7,7 @@
     "frontendDist": "../web"
   },
   "app": {
-    "withGlobalTauri": false,
+    "withGlobalTauri": true,
     "windows": [
       {
         "title": "PHẦN MỀM VẼ YẾU ĐỒ & SA BÀN SỐ TÁC CHIẾN PRO",
