@@ -2,7 +2,7 @@
 name = "yeudosabansopro"
 version = "7.9.0"
 description = "Phan mem Ve Yeu Do & Sa Ban So Tac Chien 2D/3D"
-authors = ["BÙI CÔNG BÌNH - Đại đội 3 - Tiểu đoàn 1 - Lữ đoàn 75"]
+authors = ["ĐOÀN MINH ĐỨC - Đại đội 4 - Tiểu đoàn 2 - Lữ đoàn 454"]
 edition = "2021"
 
 [build-dependencies]
